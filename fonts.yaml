@@ -5,12 +5,12 @@ Impact:
   ttf: https://db.onlinewebfonts.com/t/6330ddc0d8e61db73c521dbe6288743b.ttf
 Inter:
   local: Inter
-  woff2: https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2
-  ttf: https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf
+  woff2: fonts/inter-v20.woff2
+  ttf: fonts/inter-v20.ttf
 Ubuntu:
   local: Ubuntu
-  woff2: https://fonts.gstatic.com/s/ubuntu/v21/4iCs6KVjbNBYlgoKfw72nU6AFw.woff2
-  ttf: https://fonts.gstatic.com/s/ubuntu/v21/4iCs6KVjbNBYlgo6eA.ttf
+  woff2: fonts/ubuntu-v21.woff2
+  ttf: fonts/ubuntu-v21.ttf
 Unifont:
   - local: Unifont
     woff2: fonts/unifont-18.0.01-latin-symbols.woff2
