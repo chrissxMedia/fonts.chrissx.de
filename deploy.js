@@ -22,6 +22,29 @@ function getCss(font, formats, unicodeRange) {
     return css;
 }
 
+const baseUrl = 'https://fonts.chrissx.de/';
+
+function faceToJson(entries) {
+    const local = entries
+        .filter(([key]) => key === 'local')
+        .map(([, name]) => ({ name }));
+    const urls = entries
+        .filter(([key]) => key !== 'local' && key !== 'unicode-range')
+        .map(([format, url]) => ({
+            url: new URL(url, baseUrl).href,
+            format: formatLut[format] ?? format,
+        }));
+    const unicodeRange = entries
+        .find(([key]) => key === 'unicode-range')?.[1]
+        ?.split(',')
+        .map((range) => range.trim())
+        .filter(Boolean);
+
+    const face = { src: [...local, ...urls] };
+    if (unicodeRange?.length) face.unicodeRange = unicodeRange;
+    return face;
+}
+
 fs.rmSync("dist", { recursive: true, force: true });
 fs.mkdirSync("dist");
 
@@ -36,6 +59,7 @@ const fonts = document.contents.items.map(({ key, value }) => [
     ),
 ]);
 let css = '';
+const fontsJson = {};
 for (const [font, faces] of fonts) {
     const fontCss = faces.map((formats) => getCss(
         font,
@@ -44,7 +68,9 @@ for (const [font, faces] of fonts) {
     )).join('');
     fs.writeFileSync('dist/' + font.toLowerCase(), fontCss);
     css += fontCss;
+    fontsJson[font] = faces.map(faceToJson);
 }
 fs.writeFileSync('dist/index', css);
+fs.writeFileSync('dist/fonts.json', JSON.stringify(fontsJson));
 
 fs.cpSync("fonts", "dist/fonts", { recursive: true });
